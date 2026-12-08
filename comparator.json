@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos977.maxPrimeFac_eq_formalConjectures", "Erdos977.erdos_977.variants.factorial_of_abc"],
+  "definition_names": ["ABC.radical"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

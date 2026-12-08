@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 977, factorial variant, from the abc conjecture"
+  description: >-
+    A Lean 4 proof that the abc conjecture, in the form stated in the formal-conjectures repository
+    (ABC.abc), implies that the largest prime factor of n! + 1 divided by n tends to infinity, which
+    is formal-conjectures' Erdos977.erdos_977.variants.factorial. The proof applies the abc inequality
+    with exponent 3/2 to 1 + n! = n! + 1 and bounds the radical of n!(n! + 1) by 4^(n + P(n! + 1)),
+    where P(m) is the largest prime factor of m.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A41", "11N25", "03B35"]
+
+sources:
+  - title: "The ABC conjecture and prime divisors of the Lucas and Lehmer sequences"
+    authors:
+      - "M. Ram Murty"
+      - "Siman Wong"
+    type: "article"
+    location: "Number Theory for the Millennium III (Urbana, IL, 2000), A K Peters, 2002, pp. 43-54"
+    relationship: "independently-proves"
+    note: >-
+      Murty and Wong proved the stronger bound P(n! + 1) > (1 + o(1)) n log n under the abc
+      conjecture. The formal proof here is a shorter independent argument for the weaker statement
+      P(n! + 1)/n -> infinity.
+  - title: "Some recent advances and current problems in number theory"
+    authors:
+      - "Paul Erdős"
+    type: "article"
+    location: "Lectures on Modern Mathematics, Vol. III, Wiley, 1965, pp. 196-244"
+    relationship: "background"
+    note: "Erdős asks whether P(n! + 1)/n -> infinity (Erdős Problem 977 on erdosproblems.com)."
+  - title: "formal-conjectures: ABC.abc and Erdos977.erdos_977.variants.factorial"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/456aa8e806ab2f916496ef86b15079411a7cad62/FormalConjectures/ErdosProblems/977.lean"
+    relationship: "other"
+    note: >-
+      The target statements. The hypothesis of Erdos977.erdos_977.variants.factorial_of_abc is the
+      statement of ABC.abc and its conclusion is the statement of
+      Erdos977.erdos_977.variants.factorial, both word for word; ABC.radical is copied verbatim.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos977"
+    relationship: "other"
+    note: >-
+      An earlier Lean v4.33.1 version by the same author, which derives the same conclusion from
+      L. Alpöge's announced explicit abc inequality (Lean statement released December 2026, proof
+      not public). The present entry assumes only the abc conjecture as stated in formal-conjectures.
+
+status:
+  scope: >-
+    Formalized: the abc conjecture in the form of formal-conjectures' ABC.abc, taken as an explicit
+    hypothesis, implies P(n! + 1)/n -> infinity; and Mathlib's Nat.maxPrimeFac agrees with the
+    definition in formal-conjectures at every n. Not formalized: the abc conjecture itself, and
+    Murty and Wong's stronger bound P(n! + 1) > (1 + o(1)) n log n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent wrote the Lean code, compiled it with lake, and fixed errors, adapting an earlier
+        proof from L. Alpöge's explicit abc inequality to the formal-conjectures form of abc.
+      cost:
+        wall_time: "about 30 minutes for this version"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for Erdős Problem 977 to be formalized from the abc conjecture and approved
+        publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. The AI agent wrote and checked all Lean
+    code. There was no line-by-line human review of the proof; correctness rests on the Lean kernel.
+
+fidelity:
+  divergences: >-
+    One: the conclusion uses Mathlib's Nat.maxPrimeFac instead of the definition in
+    formal-conjectures' FormalConjecturesForMathlib, which the pinned Mathlib now supersedes.
+    Erdos977.maxPrimeFac_eq_formalConjectures proves the two agree at every n. Otherwise the
+    hypothesis and the conclusion are the formal-conjectures statements word for word.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for both
+    Solution theorems. The statements were compared by hand with formal-conjectures at commit
+    456aa8e806ab2f916496ef86b15079411a7cad62. No independent human mathematical review.
+
+alignment:
+  namespace: "Erdos977"
+  statements:
+    - source: "formal-conjectures ABC.abc implies Erdos977.erdos_977.variants.factorial"
+      lean: "Erdos977.erdos_977.variants.factorial_of_abc"
+      module: "Solution"
+      status: "proved"
+      note: "The abc conjecture is an explicit hypothesis."
+    - source: "formal-conjectures definition of Nat.maxPrimeFac"
+      lean: "Erdos977.maxPrimeFac_eq_formalConjectures"
+      module: "Solution"
+      status: "proved"
+      note: "Mathlib's Nat.maxPrimeFac equals the formal-conjectures definition at every n."
+
+acknowledgements: >-
+  Mathlib (primorial bound, factorial growth, Nat.maxPrimeFac); the formal-conjectures project for the
+  statements.

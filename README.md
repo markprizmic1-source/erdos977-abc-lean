@@ -1,6 +1,6 @@
 # Erdős Problem 977, factorial variant, from the abc conjecture (Lean 4, Palomar layout)
 
-This branch holds only a self-contained Lean project in the layout of the [Palomar registry](https://palomar-registry.org/), with Lean v4.36.0 and Mathlib v4.36.0. The rest of the repository is on the `main` branch.
+This repository holds a self-contained Lean project in the layout of the [Palomar registry](https://palomar-registry.org/), with Lean v4.36.0 and Mathlib v4.36.0. The same package is on the `palomar-erdos977-abc` branch of [markprizmic1-source/oeis-conjecture-proofs](https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/palomar-erdos977-abc), with the author's other work on that repository's `main` branch.
 
 - [Challenge.lean](Challenge.lean) states `Erdos977.erdos_977.variants.factorial_of_abc`. Its hypothesis is formal-conjectures' `ABC.abc` and its conclusion is formal-conjectures' `Erdos977.erdos_977.variants.factorial` (P(n! + 1)/n → ∞), both word for word. It also states `Erdos977.maxPrimeFac_eq_formalConjectures`: Mathlib's `Nat.maxPrimeFac` agrees with the formal-conjectures definition.
 - [Solution.lean](Solution.lean) proves both from [Erdos977ABC/Basic.lean](Erdos977ABC/Basic.lean).
